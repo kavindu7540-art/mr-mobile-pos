@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR MOBILE AND COMPUTERS | POS & Repair System</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b1724">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: #f4f7f6; color: #333; }
+        header { background: #0b1724; color: white; padding: 1rem; text-align: center; }
+        nav { display: flex; justify-content: space-around; background: #0284c7; padding: 10px; color: white; font-weight: bold; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { margin-bottom: 10px; color: #0284c7; }
+        button { background: #0284c7; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #023e8a; }
+        .btn-whatsapp { background: #25d366; }
+        .btn-whatsapp:hover { background: #128c7e; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MR MOBILE AND COMPUTERS</h1>
+    <p>Official Partner of Leading Brands | POS & Repair System</p>
+</header>
+
+<nav>
+    <span>Dashboard</span>
+    <span>POS Billing</span>
+    <span>Repair Jobs</span>
+    <span>Inventory</span>
+    <span>Settings</span>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Business Details</h2>
+        <p><strong>Shop Name:</strong> MR MOBILE AND COMPUTERS</p>
+        <p><strong>Call:</strong> 0786030600 | <strong>WhatsApp:</strong> 0766985611</p>
+        <p><strong>Email:</strong> kavindu7540@gmail.com</p>
+    </div>
+
+    <div class="card">
+        <h2>POS Billing</h2>
+        <!-- Billing interface snippet -->
+        <button onclick="shareWhatsAppReceipt()">Copy WhatsApp Receipt</button>
+        <button class="btn-whatsapp" onclick="sendWhatsAppReceipt()">Send on WhatsApp</button>
+    </div>
+
+    <div class="card">
+        <h2>Repair Job Cards & Live Tracking</h2>
+        <!-- Repair interface snippet -->
+        <button class="btn-whatsapp" onclick="sendRepairStatus()">Send WhatsApp Update</button>
+    </div>
+</div>
+
+<script>
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').then(() => {
+            console.log('Service Worker Registered');
+        });
+    }
+
+    function shareWhatsAppReceipt() {
+        const text = `*MR MOBILE AND COMPUTERS*\nOfficial Partner of Leading Brands\n\n` +
+                     `Invoice No: #BILL-NO33\nDate: 2026-12-14\nCustomer: Cash\n` +
+                     `Total Amount: Rs. 0.00\nPayment Method: Cash\n\n` +
+                     `Warranty / IMEI details are noted.\nThank you for choosing MR Mobile And Computers.`;
+        navigator.clipboard.writeText(text);
+        alert('Receipt text copied to clipboard!');
+    }
+
+    function sendWhatsAppReceipt() {
+        const text = encodeURIComponent(`*MR MOBILE AND COMPUTERS*\nOfficial Partner of Leading Brands\n\n` +
+                     `Invoice No: #BILL-NO33\nDate: 2026-12-14\nCustomer: Cash\n` +
+                     `Total Amount: Rs. 0.00\nPayment Method: Cash\n\n` +
+                     `Warranty / IMEI details are noted.\nThank you for choosing MR Mobile And Computers.`);
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    function sendRepairStatus() {
+        const text = encodeURIComponent(`*MR MOBILE AND COMPUTERS - REPAIR*\n` +
+                     `Job ID: #JOB-01\nDevice: iPhone 13\nCurrent Status: Ready\n` +
+                     `Estimated Cost: Rs. 5000\nAdvance Paid: Rs. 2000\nBalance Due: Rs. 3000\n\n` +
+                     `Track Live Status Online: https://example.com/track\n` +
+                     `Please contact us if you need any assistance.`);
+        window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
